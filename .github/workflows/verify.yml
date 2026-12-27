@@ -1,0 +1,33 @@
+name: Verify
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: mvn -B -ntp clean verify
+      - name: Check packaged CLI without a provider request
+        run: |
+          printf '7\n' | EXCHANGE_RATE_API_KEY=unused java -jar target/conversor.jar
+          code=0
+          env -u EXCHANGE_RATE_API_KEY java -jar target/conversor.jar || code=$?
+          test "$code" = 2
