@@ -1,9 +1,10 @@
 # Currency converter · Conversor de Moedas
 
-Convert one amount at a time from a Portuguese terminal menu. Gustavo Brian
-built this Java exercise for **Oracle Next Education (ONE), by Oracle and Alura**.
-This revision keeps the six original pairs and adds a Maven build, decimal
-arithmetic and offline tests. Rates are indicative, with no fees or spread.
+Convert one amount at a time from a Portuguese terminal menu. Rates are indicative, with no fees or spread.
+
+## Project Background
+
+Gustavo Brian built this Java exercise for Oracle Next Education (ONE), a program by Oracle and Alura. The December 2026 portfolio revision kept the six original currency pairs, added a Maven build and replaced floating-point calculations with decimal arithmetic. The tests use a local HTTP server to simulate exchange rates and service failures.
 
 ## Build and test
 
